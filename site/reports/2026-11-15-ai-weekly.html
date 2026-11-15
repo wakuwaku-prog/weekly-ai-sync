@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 每周热点同步（2026-11-09 ~ 2026-11-15）</title>
+<style>
+:root {
+  --paper: #F6F3ED;
+  --card: #FFFFFF;
+  --ink: #1C2A24;
+  --leaf: #1F4A3C;
+  --mint: #2E8B7A;
+  --gold: #C9A24B;
+  --line: #DCD5C8;
+  --muted: #6B746E;
+  --shadow: 0 1px 2px rgba(28, 42, 36, .05), 0 2px 8px rgba(28, 42, 36, .05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131812;
+    --card: #1B231C;
+    --ink: #E7E4D8;
+    --leaf: #7FC3A6;
+    --mint: #5BB99D;
+    --gold: #D9B96A;
+    --line: #303B31;
+    --muted: #9AA69C;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 8px rgba(0, 0, 0, .25);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 860px; margin: 0 auto; padding: 30px 22px 70px; }
+
+/* Masthead nav */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.nav .brand {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.nav .brand span { color: var(--mint); }
+.nav .links { display: flex; gap: 18px; font-size: .92rem; }
+.nav .links a { color: var(--muted); }
+.nav .links a.active, .nav .links a:hover { color: var(--leaf); }
+
+/* Hero */
+.hero {
+  background: var(--leaf);
+  color: #F6F3ED;
+  padding: 40px 36px;
+  margin-bottom: 34px;
+}
+.hero .kicker {
+  font-size: .85rem;
+  color: rgba(246, 243, 237, .75);
+  margin: 0 0 10px;
+}
+.hero h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  letter-spacing: -.015em;
+}
+.hero p { margin: 0; color: rgba(246, 243, 237, .82); max-width: 620px; }
+.hero .stats { margin-top: 18px; font-size: .88rem; color: rgba(246, 243, 237, .8); }
+.hero .stats b { color: #fff; font-weight: 600; }
+
+/* Category filter links */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 26px; }
+.filter-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 14px;
+  font-size: .9rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color .15s ease, color .15s ease;
+}
+.filter-btn:hover { border-color: var(--mint); color: var(--leaf); }
+.filter-btn.active { border-color: var(--leaf); color: var(--leaf); font-weight: 600; }
+
+/* Editorial entries */
+.card-list { display: block; }
+.entry {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  padding: 20px 0 18px 16px;
+  margin-left: -16px;
+  color: inherit;
+  transition: border-color .15s ease;
+}
+.entry:hover { border-left-color: var(--mint); text-decoration: none; }
+.entry h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+.entry .meta { font-size: .84rem; color: var(--muted); margin-bottom: 8px; }
+.entry .excerpt { color: var(--muted); margin: 0; font-size: .95rem; }
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 600;
+  margin-right: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--leaf);
+}
+.tag.ai { border-color: var(--mint); color: var(--mint); }
+.tag.lit { border-color: var(--gold); color: #8a6d2c; }
+@media (prefers-color-scheme: dark) { .tag.lit { color: var(--gold); } }
+
+/* Report page */
+article.report {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 38px 42px;
+  box-shadow: var(--shadow);
+}
+article.report h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-size: 1.9rem;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  letter-spacing: -.02em;
+}
+article.report blockquote {
+  margin: 0 0 26px;
+  padding: 12px 18px;
+  background: var(--paper);
+  border-left: 3px solid var(--gold);
+  color: var(--muted);
+}
+article.report h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-size: 1.35rem;
+  margin-top: 38px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+article.report h3 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: 1.12rem; margin-top: 26px; }
+article.report p, article.report li { line-height: 1.8; }
+article.report ul, article.report ol { padding-left: 1.4em; }
+article.report li { margin-bottom: 6px; }
+article.report pre {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  overflow-x: auto;
+}
+article.report code {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: .9em;
+}
+article.report pre code { background: transparent; border: 0; padding: 0; }
+article.report table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+article.report th, article.report td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+article.report th { background: var(--paper); }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: .93rem;
+  color: var(--muted);
+  padding-left: 0;
+}
+.back-link:hover { color: var(--leaf); text-decoration: none; }
+
+/* Library */
+.library-intro { margin-bottom: 28px; color: var(--muted); }
+.library-search {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: .95rem;
+  font-family: inherit;
+  margin-bottom: 22px;
+}
+.paper {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0 16px;
+}
+.paper h3 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+.paper .meta { font-size: .84rem; color: var(--muted); margin-bottom: 8px; }
+.paper .links { font-size: .85rem; margin-bottom: 8px; }
+.paper .links a { margin-right: 12px; }
+.paper .abs { color: var(--muted); font-size: .9rem; margin: 0; }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+.footer {
+  margin-top: 46px;
+  color: var(--muted);
+  font-size: .82rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.back-top {
+  position: fixed; right: 20px; bottom: 20px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #F6F3ED;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+.back-top.visible { display: flex; }
+@media (max-width: 600px) {
+  .container { padding: 20px 16px 60px; }
+  article.report { padding: 26px 22px; }
+  .hero { padding: 28px 22px; }
+  .hero h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="nav">
+<a class="brand" href="index.html">科研信息<span>同步站</span></a>
+<div class="links">
+<a class="active" href="index.html">首页</a>
+<a href="library.html">论文库</a>
+</div>
+</nav>
+<a class="back-link" href="index.html">← 返回首页</a>
+<article class="report">
+<h1 id="ai-2026-11-09-2026-11-15">AI 每周热点同步（2026-11-09 ~ 2026-11-15）</h1>
+<blockquote>
+<p>上一期人工精编为 2026-09-07；此间自动工作流在远端照常运行并推送 auto 周报（本地仓库此前一直未拉取）。本期恢复人工精编，原始聚合见同期 <code>auto-2026-11-15-ai-weekly.md</code>。</p>
+</blockquote>
+<h2 id="1-ai">1. AI 热点动态</h2>
+<ul>
+<li><strong>DeepSeek 开放全家桶 API</strong>：DeepSeek 本周把系列模型 API 整体开放（量子位称"突发"），对做文献摘要、批量文本管道是最直接的利好。<a href="https://www.qbitai.com/2026/11/510003.html">量子位报道</a></li>
+<li><strong>Google 六周连发三款大模型，Gemini 4 Hydrogen 登场</strong>：本周 HN 热议的 agent 模型 Gemini 4 Hydrogen（569 分）与配套的 <strong>Gemini Decisions API</strong>（568 分）同期发布，主打把"决策点"显式交给调用方编排。<a href="https://news.ycombinator.com/item?id=50471431">HN 讨论</a> · <a href="https://news.ycombinator.com/item?id=50456791">Decisions API 讨论</a></li>
+<li><strong>Anthropic 启动 IPO 路演</strong>，估值据报道已缩水 6000 亿美元；同期 claude.ai 与 Claude Code 平台出现明显宕机（HN 493 分），稳定性与大公司化并行。<a href="https://www.qbitai.com/2026/11/509381.html">量子位报道</a> · <a href="https://news.ycombinator.com/item?id=50481187">宕机讨论</a></li>
+<li><strong>腾讯混元 Hy4 跻身最强开源模型</strong>：量子位实测称其搭配 WorkBuddy 多模态 Agent 交付力强；字节 Seedream 5.5 则把图像生成定价砍半、支持 100 轮连续图像编辑，图像赛道价格战加速。<a href="https://www.qbitai.com/2026/11/507843.html">混元 Hy4 实测</a> · <a href="https://www.qbitai.com/2026/11/508828.html">Seedream 5.5 实测</a></li>
+<li><strong>千问办公 2.0 发布</strong>：首个支持多人与 Agent 协作的 Team Agent 形态，编辑部协作场景实测已出。<a href="https://www.qbitai.com/2026/11/508694.html">发布报道</a> · <a href="https://www.qbitai.com/2026/11/508798.html">实测</a></li>
+<li><strong>百度世界 2026 大会（11·13 北京）</strong>：发布文心 5.5 Flash Preview——2800 亿参数 MoE、每 token 激活 140 亿、100 万 token 上下文，API 低至 1 元/百万 token，<strong>权重承诺 11 月 25 日前开源</strong>；另发两款应用模型与"词元所"模型交易平台。（量子位/AIbase 日报聚合，未抓到直达链接）</li>
+<li><strong>MiniMax 开源 SOTA 生图模型 H3-Image</strong>：原生 4K、单张约两毛钱，HF 趋势下载 57 万+，ComfyOrg 适配版同步上线。<a href="https://www.qbitai.com/2026/11/509440.html">量子位报道</a></li>
+<li><strong>监管与平台摩擦升级</strong>：美国联合航空宣布禁止 AI agent 代客订票（HN 707 评论）；Nvidia 被指通过给 AI 创业公司注资买卡"人为制造稀缺"（HN 1077 分，本周最热）；中国前沿模型被做"GPU 指纹取证"，权重里能读出出口管制芯片的痕迹（HN 403 分）。<a href="https://news.ycombinator.com/item?id=50458900">订票禁令</a> · <a href="https://news.ycombinator.com/item?id=50493251">Nvidia 稀缺</a> · <a href="https://news.ycombinator.com/item?id=50474883">GPU 指纹</a></li>
+<li><strong>其他速览</strong>：Apple 准备新 Mac 应用降低本地跑模型门槛（<a href="https://news.ycombinator.com/item?id=50446520">HN</a>）；AI 帮助解读 Gödel 笔记本、称含数百条已证定理（<a href="https://news.ycombinator.com/item?id=50486748">卫报，HN</a>）；AI agent 依据激光雷达遥感发现未知玛雅遗址（<a href="https://news.ycombinator.com/item?id=50452455">HN</a>）。</li>
+</ul>
+<h2 id="2-skill">2. 好用的 Skill / 插件 / 功能</h2>
+<ul>
+<li><strong><a href="https://github.com/anthropics/skills">anthropics/skills</a></strong>：Anthropic 官方 Agent Skills 仓库本周重回 GitHub Trending，是自建 skill 的第一手参考。</li>
+<li><strong><a href="https://github.com/addyosmani/agent-skills">addyosmani/agent-skills</a></strong>：生产级工程 skills 集合（代码评审、测试、可观测性等），给 coding agent 补"工程素养"。</li>
+<li><strong><a href="https://github.com/vercel-labs/agent-browser">vercel-labs/agent-browser</a></strong>：专为 AI agent 设计的浏览器自动化 CLI，比裸 Playwright 更适合 agent 循环。</li>
+<li><strong><a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator</a></strong>：给 agent 派活/审阅/批注的工作区工具，一键把人工反馈发回 agent。</li>
+<li><strong><a href="https://github.com/GoogleChrome/modern-web-guidance">GoogleChrome/modern-web-guidance</a></strong>：Show HN 446 分——让 coding agent 别再写 ~2019 年的 JavaScript，改用现代 web 原语；可直接喂给 agent 当规范。</li>
+<li><strong><a href="https://github.com/meta/astryx">meta/astryx</a></strong>：Meta 开源的"agent-ready"可定制设计系统，AI 生成的 UI 有了统一底座。</li>
+<li><strong><a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a></strong>：Google 开源的 agent 软件设计与评审插件。</li>
+</ul>
+<h2 id="3-github-ai">3. GitHub 热门 AI 项目</h2>
+<p><strong>GitHub Trending（本周）</strong></p>
+<ul>
+<li><a href="https://github.com/meta/astryx">meta/astryx</a> — agent-ready 开源设计系统</li>
+<li><a href="https://github.com/vercel-labs/agent-browser">vercel-labs/agent-browser</a> — agent 浏览器自动化 CLI</li>
+<li><a href="https://github.com/google/elephant-goldfish-model">google/elephant-goldfish-model</a> — agent 软件设计评审插件</li>
+<li><a href="https://github.com/backnotprop/plannotator">backnotprop/plannotator</a> — agent 协作批注工作区</li>
+<li><a href="https://github.com/addyosmani/agent-skills">addyosmani/agent-skills</a> — 生产级 agent 工程技能</li>
+<li><a href="https://github.com/google-deepmind/mujoco">google-deepmind/mujoco</a> — 通用物理仿真器（具身智能热度回升）</li>
+</ul>
+<p><strong>Hugging Face 趋势模型</strong></p>
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen/Qwen3.8-27B</a> — 下载 654 万、点赞 2 万，本周最热开源模型</li>
+<li><a href="https://huggingface.co/MiniMaxAI/MiniMax-H3-Image">MiniMaxAI/MiniMax-H3-Image</a> — 原生 4K 开源生图（<a href="https://huggingface.co/Comfy-Org/MiniMax-H3-Image">Comfy 版</a>）</li>
+<li><a href="https://huggingface.co/Lightricks/LTX-2.5">Lightricks/LTX-2.5</a> — 视频生成持续霸榜</li>
+<li><a href="https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic">xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-heretic</a> — 社区蒸馏/合并模型占据趋势位</li>
+</ul>
+<p><strong>HN 特色项目</strong></p>
+<ul>
+<li><a href="https://github.com/aws/aws-emulator">aws/aws-emulator</a> — AWS 官方开源模拟器，HN 989 分</li>
+<li><a href="https://news.ycombinator.com/item?id=50475713">Edge0-145B</a> — 个人电脑上跑"前沿能力"的 145B 开源模型</li>
+</ul>
+<h2 id="4-ai">4. AI + 生物医药科研</h2>
+<ul>
+<li><strong>用"已发表论文"审计 AI agent 的空间转录组能力（Paper2Bench，arXiv 11-09）</strong>：把 19 个数据集拆成 121 个空间转录组比对任务盲测 6 个编码 agent——最强 agent 在 79%（22/28）有坐标真值的任务上<strong>追平或超过已发表最优方法</strong>；跨平台配对 41/45 优于已发表方法。三个反向发现值得记住：① 富上下文提示（预装包+文献建议）<strong>成本×1.5 但无一致稳定收益</strong>；② 表达量相似度指标会严重误导（模拟 Visium 上与真值误差相关性 ρ=-0.03），label-based 指标才贴近真实坐标误差；③ 从 agent 轨迹蒸馏出的独立程序平均超过 87% 参考基线，但换到未见过的组织类型掉到 30%——泛化仍是短板。<a href="https://arxiv.org/abs/2611.11796">arXiv:2611.11796</a></li>
+<li><strong>"史上最严"湿实验预测基准发布</strong>：量子位报道称推理拉满、算力翻 5 倍也难提升——与上一条共同指向本周的 converge 主题：<strong>堆算力/堆上下文 ≠ 更准，边界意识才是关键</strong>。<a href="https://www.qbitai.com/2026/11/510232.html">量子位报道</a></li>
+<li><strong>AI for Biologists：基础模型的知识边界</strong>：系统盘点 agentic 时代生物学基础模型"知道什么、不知道什么"。<a href="https://arxiv.org/abs/2611.17015">arXiv:2611.17015</a></li>
+<li><strong>Mantis 2：通用传染病预测</strong>。<a href="https://arxiv.org/abs/2611.16935">arXiv:2611.16935</a></li>
+<li><strong>无界前沿开源 Fx-Bio-1031</strong>：把递归自我改进（RSI）带进生命科学的国产开源模型，盲测称超 GPT-6-Astra 与 Opus-5。<a href="https://www.qbitai.com/2026/11/509663.html">量子位报道</a></li>
+<li><strong>DEL + AI 的规模问题</strong>：估计训练高分辨率结合模型所需的二代 DEL 文库规模。<a href="https://arxiv.org/abs/2611.17121">arXiv:2611.17121</a></li>
+<li><strong>PubMed 近期值得收藏</strong>：</li>
+<li>生物医学基础模型驱动的 in silico 药物发现框架（3CLpro 案例）：<a href="https://pubmed.ncbi.nlm.nih.gov/43024107/">PMID 43024107</a></li>
+<li>多组学数据整合的方法与"走向生物学推理"的路径综述：<a href="https://pubmed.ncbi.nlm.nih.gov/42995320/">PMID 42995320</a></li>
+<li>单细胞+空间多组学解析肿瘤微环境细胞竞争：<a href="https://pubmed.ncbi.nlm.nih.gov/43032516/">PMID 43032516</a></li>
+</ul>
+<h2 id="5">5. 可应用到我自己工作的建议</h2>
+<ol>
+<li><strong>把论文当回归测试</strong>：Paper2Bench 的做法可以直接抄——外泌体/组学分析流程里挑 3~5 个有"金标准结果"的已发表任务，让 agent 流程定期跑一遍对照，比看 agent 自评可靠得多。</li>
+<li><strong>提示词别堆料</strong>：本周两条独立证据（富上下文提示成本×1.5 无稳定收益；湿实验基准算力×5 无提升）都说明：先给最小上下文跑一遍，按失败点定向补料，而不是一上来把文献综述塞进 prompt。</li>
+<li><strong>解读指标要小心</strong>：表达量相似度高 ≠ 空间比对做对了（ρ=-0.03 的教训）。自己评估任何空间/成像类分析结果时，优先用位置/标签类真值指标。</li>
+<li><strong>DeepSeek 全家桶 API</strong>：文献批量摘要管道（<code>literature_digest.py</code>）可以考虑切到 DeepSeek API 降成本，但注意换模型后抽查 LLM 总结的忠实度。</li>
+<li><strong>Fx-Bio-1031 与湿实验预测基准</strong>都值得动手复测：预测当假设、湿实验当裁决，这两条正好是外泌体方向"AI 建议→实验验证"流程的安全边界。</li>
+</ol>
+<h2 id="6">6. 下周关注</h2>
+<ul>
+<li><strong>文心 5.5 Flash 权重开源</strong>（官方承诺 11 月 25 日前）是否兑现。</li>
+<li>Qwen4、混元 Hy4 开源权重放榜后的第三方实测与微调生态。</li>
+<li>Gemini Decisions API 的 agent 编排工具跟进情况，以及 Claude 稳定性（本周宕机）后续复盘。</li>
+<li>"GPU 指纹取证"是否成为出口管制执行的新常规手段。</li>
+<li>Fx-Bio-1031、湿实验预测基准的复现与质疑声音。</li>
+</ul>
+<h2 id="7">7. 附录：全部链接</h2>
+<p><strong>动态</strong>：<a href="https://www.qbitai.com/2026/11/510003.html">DeepSeek 全家桶</a> · <a href="https://news.ycombinator.com/item?id=50471431">Gemini 4 Hydrogen</a> · <a href="https://news.ycombinator.com/item?id=50456791">Decisions API</a> · <a href="https://www.qbitai.com/2026/11/509381.html">Anthropic IPO</a> · <a href="https://news.ycombinator.com/item?id=50481187">Claude 宕机</a> · <a href="https://www.qbitai.com/2026/11/507843.html">混元 Hy4</a> · <a href="https://www.qbitai.com/2026/11/508828.html">Seedream 5.5</a> · <a href="https://www.qbitai.com/2026/11/508694.html">千问办公 2.0</a> · <a href="https://www.qbitai.com/2026/11/508798.html">千问办公实测</a> · <a href="https://www.qbitai.com/2026/11/509440.html">MiniMax H3-Image</a> · <a href="https://news.ycombinator.com/item?id=50458900">订票禁令</a> · <a href="https://news.ycombinator.com/item?id=50493251">Nvidia 稀缺</a> · <a href="https://news.ycombinator.com/item?id=50474883">GPU 指纹</a> · <a href="https://news.ycombinator.com/item?id=50446520">Apple 本地模型</a> · <a href="https://news.ycombinator.com/item?id=50486748">Gödel 笔记本</a> · <a href="https://news.ycombinator.com/item?id=50452455">玛雅遗址</a></p>
+<p><strong>工具</strong>：<a href="https://github.com/anthropics/skills">anthropics/skills</a> · <a href="https://github.com/addyosmani/agent-skills">agent-skills</a> · <a href="https://github.com/vercel-labs/agent-browser">agent-browser</a> · <a href="https://github.com/backnotprop/plannotator">plannotator</a> · <a href="https://github.com/GoogleChrome/modern-web-guidance">modern-web-guidance</a> · <a href="https://github.com/meta/astryx">astryx</a> · <a href="https://github.com/google/elephant-goldfish-model">elephant-goldfish-model</a> · <a href="https://github.com/aws/aws-emulator">aws-emulator</a> · <a href="https://news.ycombinator.com/item?id=50475713">Edge0-145B</a></p>
+<p><strong>模型</strong>：<a href="https://huggingface.co/Qwen/Qwen3.8-27B">Qwen3.8-27B</a> · <a href="https://huggingface.co/MiniMaxAI/MiniMax-H3-Image">MiniMax-H3-Image</a> · <a href="https://huggingface.co/Lightricks/LTX-2.5">LTX-2.5</a></p>
+<p><strong>科研</strong>：<a href="https://arxiv.org/abs/2611.11796">Paper2Bench</a> · <a href="https://www.qbitai.com/2026/11/510232.html">湿实验基准</a> · <a href="https://arxiv.org/abs/2611.17015">AI for Biologists</a> · <a href="https://arxiv.org/abs/2611.16935">Mantis 2</a> · <a href="https://www.qbitai.com/2026/11/509663.html">Fx-Bio-1031</a> · <a href="https://arxiv.org/abs/2611.17121">DEL 规模</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43024107/">PMID 43024107</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/42995320/">PMID 42995320</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43032516/">PMID 43032516</a></p>
+</article>
+<div class="footer">由 scripts/build_site.py 自动生成 ｜ 更新时间：2026-11-15 21:02</div>
+</div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<script>
+(function(){const b=document.getElementById('backTop');const f=()=>b.classList.toggle('visible',window.scrollY>400);window.addEventListener('scroll',f);f();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));})();
+</script>
+</body>
+</html>

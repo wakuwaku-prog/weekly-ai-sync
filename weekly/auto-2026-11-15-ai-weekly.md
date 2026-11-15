@@ -17,12 +17,12 @@
 
 ## 2. Hugging Face 趋势模型
 
-- **xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic**｜下载 24470｜点赞 7405  https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic
-- **MiniMaxAI/MiniMax-H3-Image**｜下载 517948｜点赞 1130  https://huggingface.co/MiniMaxAI/MiniMax-H3-Image
-- **Angais/pixel-art-atlas-1.4m**｜下载 57565｜点赞 486  https://huggingface.co/Angais/pixel-art-atlas-1.4m
-- **Qwen/Qwen3.8-27B**｜下载 6757964｜点赞 20038  https://huggingface.co/Qwen/Qwen3.8-27B
-- **Lightricks/LTX-2.5**｜下载 2777667｜点赞 11958  https://huggingface.co/Lightricks/LTX-2.5
-- **DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF**｜下载 1657783｜点赞 3135  https://huggingface.co/DavidAU/Qwen3.8-27B-TURBO-Fable-Cold-Fusion-735-882-Heretic-Uncensored-NEO-CODER-MAX-MTP-GGUF
+- **xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic**｜下载 27037｜点赞 7454  https://huggingface.co/xtools-at/DeepSeek-V4-Pro-Qwen3.5-9B-UNCENSORED-heretic
+- **MiniMaxAI/MiniMax-H3-Image**｜下载 571067｜点赞 1144  https://huggingface.co/MiniMaxAI/MiniMax-H3-Image
+- **Angais/pixel-art-atlas-1.4m**｜下载 60255｜点赞 493  https://huggingface.co/Angais/pixel-art-atlas-1.4m
+- **Qwen/Qwen3.8-27B**｜下载 6547772｜点赞 20059  https://huggingface.co/Qwen/Qwen3.8-27B
+- **Lightricks/LTX-2.5**｜下载 2754355｜点赞 11983  https://huggingface.co/Lightricks/LTX-2.5
+- **Comfy-Org/MiniMax-H3-Image**｜下载 1973388｜点赞 398  https://huggingface.co/Comfy-Org/MiniMax-H3-Image
 
 ## 3. arXiv 近期论文（AI / 生物医药）
 

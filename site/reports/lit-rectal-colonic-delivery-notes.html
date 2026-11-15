@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直肠/结肠给药（rectal/colonic drug delivery）前沿研究调研笔记</title>
+<style>
+:root {
+  --paper: #F6F3ED;
+  --card: #FFFFFF;
+  --ink: #1C2A24;
+  --leaf: #1F4A3C;
+  --mint: #2E8B7A;
+  --gold: #C9A24B;
+  --line: #DCD5C8;
+  --muted: #6B746E;
+  --shadow: 0 1px 2px rgba(28, 42, 36, .05), 0 2px 8px rgba(28, 42, 36, .05);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131812;
+    --card: #1B231C;
+    --ink: #E7E4D8;
+    --leaf: #7FC3A6;
+    --mint: #5BB99D;
+    --gold: #D9B96A;
+    --line: #303B31;
+    --muted: #9AA69C;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 2px 8px rgba(0, 0, 0, .25);
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Avenir Next", "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--mint); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.container { max-width: 860px; margin: 0 auto; padding: 30px 22px 70px; }
+
+/* Masthead nav */
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.nav .brand {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-weight: 600;
+  font-size: 1.12rem;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+.nav .brand span { color: var(--mint); }
+.nav .links { display: flex; gap: 18px; font-size: .92rem; }
+.nav .links a { color: var(--muted); }
+.nav .links a.active, .nav .links a:hover { color: var(--leaf); }
+
+/* Hero */
+.hero {
+  background: var(--leaf);
+  color: #F6F3ED;
+  padding: 40px 36px;
+  margin-bottom: 34px;
+}
+.hero .kicker {
+  font-size: .85rem;
+  color: rgba(246, 243, 237, .75);
+  margin: 0 0 10px;
+}
+.hero h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  letter-spacing: -.015em;
+}
+.hero p { margin: 0; color: rgba(246, 243, 237, .82); max-width: 620px; }
+.hero .stats { margin-top: 18px; font-size: .88rem; color: rgba(246, 243, 237, .8); }
+.hero .stats b { color: #fff; font-weight: 600; }
+
+/* Category filter links */
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 26px; }
+.filter-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 14px;
+  font-size: .9rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color .15s ease, color .15s ease;
+}
+.filter-btn:hover { border-color: var(--mint); color: var(--leaf); }
+.filter-btn.active { border-color: var(--leaf); color: var(--leaf); font-weight: 600; }
+
+/* Editorial entries */
+.card-list { display: block; }
+.entry {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  border-left: 3px solid transparent;
+  padding: 20px 0 18px 16px;
+  margin-left: -16px;
+  color: inherit;
+  transition: border-color .15s ease;
+}
+.entry:hover { border-left-color: var(--mint); text-decoration: none; }
+.entry h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 8px;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+}
+.entry .meta { font-size: .84rem; color: var(--muted); margin-bottom: 8px; }
+.entry .excerpt { color: var(--muted); margin: 0; font-size: .95rem; }
+.tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 600;
+  margin-right: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--leaf);
+}
+.tag.ai { border-color: var(--mint); color: var(--mint); }
+.tag.lit { border-color: var(--gold); color: #8a6d2c; }
+@media (prefers-color-scheme: dark) { .tag.lit { color: var(--gold); } }
+
+/* Report page */
+article.report {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 38px 42px;
+  box-shadow: var(--shadow);
+}
+article.report h1 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-size: 1.9rem;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  letter-spacing: -.02em;
+}
+article.report blockquote {
+  margin: 0 0 26px;
+  padding: 12px 18px;
+  background: var(--paper);
+  border-left: 3px solid var(--gold);
+  color: var(--muted);
+}
+article.report h2 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-size: 1.35rem;
+  margin-top: 38px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+article.report h3 { font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif; font-size: 1.12rem; margin-top: 26px; }
+article.report p, article.report li { line-height: 1.8; }
+article.report ul, article.report ol { padding-left: 1.4em; }
+article.report li { margin-bottom: 6px; }
+article.report pre {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  overflow-x: auto;
+}
+article.report code {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-size: .9em;
+}
+article.report pre code { background: transparent; border: 0; padding: 0; }
+article.report table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+article.report th, article.report td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
+article.report th { background: var(--paper); }
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  font-size: .93rem;
+  color: var(--muted);
+  padding-left: 0;
+}
+.back-link:hover { color: var(--leaf); text-decoration: none; }
+
+/* Library */
+.library-intro { margin-bottom: 28px; color: var(--muted); }
+.library-search {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--ink);
+  font-size: .95rem;
+  font-family: inherit;
+  margin-bottom: 22px;
+}
+.paper {
+  border-bottom: 1px solid var(--line);
+  padding: 18px 0 16px;
+}
+.paper h3 {
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Songti SC", serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.4;
+}
+.paper .meta { font-size: .84rem; color: var(--muted); margin-bottom: 8px; }
+.paper .links { font-size: .85rem; margin-bottom: 8px; }
+.paper .links a { margin-right: 12px; }
+.paper .abs { color: var(--muted); font-size: .9rem; margin: 0; }
+.empty { color: var(--muted); text-align: center; padding: 40px 0; }
+.footer {
+  margin-top: 46px;
+  color: var(--muted);
+  font-size: .82rem;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+}
+.back-top {
+  position: fixed; right: 20px; bottom: 20px;
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--leaf);
+  color: #F6F3ED;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+  z-index: 10;
+}
+.back-top.visible { display: flex; }
+@media (max-width: 600px) {
+  .container { padding: 20px 16px 60px; }
+  article.report { padding: 26px 22px; }
+  .hero { padding: 28px 22px; }
+  .hero h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<nav class="nav">
+<a class="brand" href="index.html">科研信息<span>同步站</span></a>
+<div class="links">
+<a class="active" href="index.html">首页</a>
+<a href="library.html">论文库</a>
+</div>
+</nav>
+<a class="back-link" href="index.html">← 返回首页</a>
+<article class="report">
+<h1 id="rectalcolonic-drug-delivery">直肠/结肠给药（rectal/colonic drug delivery）前沿研究调研笔记</h1>
+<blockquote>
+<p>检索通道：mcporter + Exa MCP（<code>exa.web_search_exa</code>）。检索时间：本次会话。所有 URL 均来自检索返回结果，未做任何编造；无法确证处标注「未核实」。</p>
+</blockquote>
+<hr />
+<h2 id="1">1. 解剖生理基础：优势与局限</h2>
+<h3 id="11">1.1 直肠解剖与静脉引流（决定首过效应规避程度）</h3>
+<ul>
+<li>成人直肠长约 <strong>15–20 cm</strong>，腔内液体仅 <strong>1–3 mL</strong>，pH 约 <strong>7.2–7.4</strong>（另有文献报 7.5–8.0），吸收面积约 <strong>200–400 cm²</strong>（对比小肠约 200 m²），<strong>无绒毛与微绒毛</strong>。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC9609333/ ；https://doi.org/10.3390/ijms22115500 ；https://doi.org/10.3390/pharmaceutics14102210</li>
+<li><strong>三条静脉引流差异（关键）</strong>：<strong>直肠上静脉</strong>引流直肠上部 → 经肠系膜下静脉入<strong>门静脉</strong> → 经肝首过代谢；<strong>直肠中、下静脉</strong>引流直肠下部 → 经髂内静脉 → <strong>下腔静脉</strong>直接入体循环。三者间存在<strong>广泛吻合支</strong>，故"门脉/体循环"无明确解剖分界，个体差异显著。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC6805701/ ；https://doi.org/10.3390/pharmaceutics14102210</li>
+<li>定量近似：直肠吸收的药物约 <strong>50% 可绕过肝脏</strong>（宽泛近似，变异大）。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC6805701/</li>
+<li>直肠淋巴引流丰富，可进一步规避肝首过，对高亲脂性药物可能有贡献，但机制尚未明确。来源：同上</li>
+</ul>
+<h3 id="12">1.2 结肠生理（口服结肠靶向的前提，也决定灌肠覆盖范围）</h3>
+<ul>
+<li><strong>结肠 pH 沿程非单调</strong>：盲肠约 6.4，升结肠可低至 5.7，横结肠 6.6，降结肠 7.0 —— 即远端小肠 pH 峰值（7.5±0.5）之后 pH 反而下降。这正是单纯 pH 依赖型包衣"提前释放或释放失败"的根源。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC3215502/ ；https://doi.org/10.1016/j.addr.2021.114076</li>
+<li><strong>菌群</strong>：结肠菌群密度 <strong>10¹¹–10¹² CFU/mL</strong>，以厌氧菌为主，编码偶氮还原酶、葡糖苷酸酶、木糖苷酶等；结肠菌群可直接耗竭 <strong>&gt;150 种</strong>小分子药物。相比之下<strong>直肠段菌群对药物的降解一般可忽略</strong>，故直肠可能是微生物易降解药物的机会窗口。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC3215502/ ；https://www.pharmaexcipients.com/wp-content/uploads/2022/12/Colonic-drug-delivery-Formulating-the-next-generation-of-colon-targeted-therapeutics.pdf</li>
+<li><strong>转运时间</strong>：结肠转运时间个体间/个体内变异大（受膳食纤维、运动、应激、疾病与合并用药影响），是时间依赖型系统不可靠的主因。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC9912363/</li>
+<li><strong>黏液层</strong>：分疏松黏附层与紧密黏附层，可阻隔大量物质接触上皮；药物需先溶于黏液再扩散跨黏膜。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC6853152/ ；https://pmc.ncbi.nlm.nih.gov/articles/PMC9609333/</li>
+</ul>
+<h3 id="13">1.3 主要局限</h3>
+<ul>
+<li>表面积小、直肠液体少 → 溶出受限、吸收波动大；粪便存在影响接触；隐私与依从性问题。来源：https://doi.org/10.3390/pharmaceutics14102210</li>
+<li><strong>灌肠/直肠剂型的局部覆盖范围有限</strong>（通常仅覆盖下段肠道），是该途径的固有约束——除非病变本身局限于直肠。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC6853152/</li>
+<li>直肠剂型患者接受度差：传统栓剂占全部直肠剂型 <strong>&gt;98%</strong>，但存在疼痛、异物感、拒用与"滑出/排出"；栓剂需插入越过括约肌（婴儿约半英寸、儿童与成人约一英寸）。来源：https://doi.org/10.3390/ijms22115500</li>
+</ul>
+<hr />
+<h2 id="2">2. 纳米载体经灌肠/直肠给药</h2>
+<ul>
+<li><strong>温敏灌肠剂 + PLGA 纳米粒</strong>：PLGA 纳米粒（<strong>170–180 nm</strong>）载入 poloxamer 407 温敏灌肠剂，胶凝温度约 <strong>27–28 °C</strong>、胶凝时间 <strong>1.6 min</strong>，20/37 °C 黏度约 <strong>31 / 2100 mPa·s</strong>；小鼠直肠给药后纳米粒在<strong>远端结肠分布更广、滞留更久</strong>（对比 PBS 混悬液）。来源：https://doi.org/10.1039/c9bm00759h</li>
+<li><strong>纳米粒-水凝胶（布地奈德）</strong>：布地奈德载入纳米结构脂质载体（BD-LNP）再包入硼酸酯交联水凝胶（BD-LNP@Hydrogel）。结肠腔纳米粒暴露提高 <strong>4.3 倍</strong>，可穿透至黏膜深层（固有层）；小鼠直肠给药显著降低代谢物 16α-羟基泼尼松龙生成；PBPK 模型显示吸收速率常数最高提高 <strong>7.3 倍</strong>；代谢物 HP 的 AUC₀₋ₜ 经直肠 <strong>30.0 ng/mL·h</strong> vs 口服 <strong>49.0 ng/mL·h</strong>（约减半）。来源：https://link.springer.com/article/10.1007/s13346-026-02095-9 ；预印本 https://doi.org/10.21203/rs.3.rs-7232328/v1</li>
+<li><strong>pH 敏感原位凝胶 + invasomes（米氮平）</strong>：粒径 <strong>201.3 nm</strong>、ζ 电位 <strong>−28.8 mV</strong>、包封率 <strong>81.45%</strong>、12 h 累积释放 <strong>67.29%</strong>；大鼠血浆 Cmax <strong>2616.99±127.68</strong> vs 口服 <strong>972.84±34.28 ng/mL</strong>（2.69 倍），AUC₀₋∞ <strong>130,817.1</strong> vs <strong>38,955.64 ng·h/mL</strong>；脑内 Cmax <strong>2064.294 ng/g</strong>；相对生物利用度<strong>血浆 285.40%、脑 445.17%</strong>。来源：https://www.mdpi.com/1424-8247/17/8/978</li>
+<li><strong>温敏原位凝胶 + 银纳米粒（阿戈美拉汀）</strong>：AgNP 粒径 <strong>42.14 nm</strong>、ζ <strong>−17.3 mV</strong>；优化处方胶凝温度 <strong>26.63 °C</strong>、6 h 释放 <strong>80.24%</strong>；相对生物利用度 <strong>277.5%</strong>（对比口服片，口服生物利用度本身 &lt;5%）。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC12840927/</li>
+<li><strong>黏膜黏附 vs 黏膜穿透纳米粒</strong>：非黏附（黏膜穿透型）纳米粒与上皮接触松散、更能穿透 UC 炎症区；但<strong>直肠给药的整体药物分布优于口服</strong>。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC9609333/</li>
+<li><strong>口服结肠靶向的工程学经验（可直接迁移到灌肠设计）</strong>：单触发（pH / 时间 / 菌群）均不可靠；现行最优解是<strong>多触发并联</strong>——如 Phloral®（Eudragit® S + 抗性淀粉，pH + 菌群双触发）与 OPTICORE（pH + 菌酶 + 时间）；偶氮聚合物因致癌性已停止人体使用；多糖类在<strong>疾病状态下菌群减少</strong>会导致释放失败，需共给合生元补偿（仍处临床前）。来源：https://doi.org/10.1016/j.addr.2021.114076 ；https://doi.org/10.1097/mog.0000000000001064 ；https://pmc.ncbi.nlm.nih.gov/articles/PMC9912363/</li>
+<li>综述性总览（直肠新型载体：纳米粒、脂质体、SLN、微球、传递体、类脂囊泡、纳米胶束）：https://doi.org/10.2174/0122103031328871241023075235 ；https://pubs.rsc.org/en/content/articlelanding/2026/ra/d5ra05194k</li>
+</ul>
+<hr />
+<h2 id="3-ev">3. 外泌体 / 细胞外囊泡（EV）经灌肠给药</h2>
+<blockquote>
+<p><strong>重要且诚实的结论</strong>：截至本次检索，EV 治疗结肠炎/UC 的代表性研究<strong>绝大多数采用口服灌胃或尾静脉注射，而非灌肠</strong>。直接以"灌肠/直肠"为给药途径的 EV 研究证据仍然稀缺，这是明确的研究空白。以下按<strong>实际给药途径</strong>如实标注，便于后续判断可复用性。</p>
+</blockquote>
+<ul>
+<li><strong>自体粪便来源肠道外泌体（灌胃）</strong>：DSS <strong>2.0%(w/v)</strong> 造模 7 天；C57BL/6 雌鼠 6–7 周龄；<strong>灌胃 1 mg/鼠/天，连续 7 天</strong>（同体回输）；外泌体粒径约 <strong>140±20 nm</strong>、ζ 约 <strong>−12±3 mV</strong>；愈合期外泌体抗炎与促愈合最优，可显著降低第二轮 DSS 结肠炎风险。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC7346889/</li>
+<li><strong>丁酸梭菌（C. butyricum）EV（灌胃）</strong>：DSS <strong>2%</strong> 5 天；<strong>15 µg EV / 0.2 mL PBS，每日灌胃</strong>；改善 DAI、体重、结肠长度，恢复 MUC2/ZO-1，促 M2 极化；n=6/组；FMT 可传递其获益。来源：https://link.springer.com/article/10.1186/s12934-022-01812-6 ；https://pubmed.ncbi.nlm.nih.gov/35578339/</li>
+<li><strong>F. prausnitzii EV（灌胃）</strong>：<strong>200 µg 蛋白 / 0.2 mL，每日灌胃 14 天</strong>；DSS <strong>2.9%</strong>；恢复 Th17/Treg 平衡与屏障功能。来源：https://www.nature.com/articles/s41538-026-00897-2</li>
+<li><strong>"纳米药物训练"菌群来源 EV（口服）</strong>：茶脂/F127 包覆姜黄素纳米晶训练肠道菌群，所得 Gm-EV 治疗 UC <strong>优于 FMT</strong>，并可经嘌呤代谢降低尿酸。来源：https://doi.org/10.1002/adma.202409138</li>
+<li><strong>乳源 EV（口服）</strong>：TAT 融合实现抗 TNF-α 纳米抗体（VHHm3F）与抗菌肽 LL37 装载，口服缓解急/慢性 UC 及 UC 相关焦虑抑郁。来源：https://doi.org/10.1002/jev2.12462 ；乳源 EV 经 TLR4-NF-κB / NLRP3 通路缓解结肠炎：https://www.thno.org/v11p8570</li>
+<li><strong>乳源外泌体剂量参考</strong>：牛/人乳 MDE <strong>50 mg/kg、200 µL PBS 灌胃 ×6 天</strong>，病理评分由 <strong>5.83±1.47 → 0.6±0.6</strong>（p&lt;0.05）；遗传模型中以 <strong>33 µg/g</strong> 灌胃，结肠炎评分 <strong>3.33 → 0.75</strong>（p&lt;0.01）。来源：https://pubmed.ncbi.nlm.nih.gov/32999884/ ；https://doi.org/10.1007/s12088-023-01131-3</li>
+<li><strong>植物来源囊泡样纳米粒（口服）</strong>：山柰（Kaempferia galanga）EV 平均粒径 <strong>133.8 nm</strong>，<strong>75 与 100 mg/kg 灌胃</strong>，<strong>6 h</strong> 富集于结肠（炎症结肠富集显著高于健康结肠）；修复屏障、抑制 M1 极化。来源：https://link.springer.com/article/10.1186/s12951-025-03897-8</li>
+<li><strong>白术 EV 样颗粒（口服，含小样本人体观察）</strong>：<strong>2 mg/kg/d（低剂量 0.5 mg/kg/d）、200 µL 灌胃</strong>；含 2 例 UC 患者观察（美沙拉嗪 + AMEVLP <strong>5 g/次、2 次/日、2 周</strong>，伦理号 PJ-XS-20230919-001）。来源：https://link.springer.com/article/10.1186/s12951-025-03506-8</li>
+<li><strong>MSC 来源外泌体（尾静脉，非灌肠）</strong>：hUC-Exos / hFP-Exos <strong>50 µg 蛋白 / 200 µL 生理盐水尾静脉注射，每日 1 次 ×7 天</strong>；调节 Th17/Treg 与菌群。来源：https://link.springer.com/article/10.1186/s13287-023-03263-1</li>
+</ul>
+<hr />
+<h2 id="4-mrna-sirna">4. mRNA / siRNA / 蛋白药物经直肠结肠给药</h2>
+<ul>
+<li><strong>siRNA 直肠给药的屏障</strong>：裸 siRNA 约 <strong>13 kDa</strong>、强负电，黏液层与紧密连接阻碍摄取，易被酶降解，且可诱导免疫刺激（炎症因子）。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC6853152/</li>
+<li><strong>CaP-siRNA 灌肠（直肠给药，代表性）</strong>：磷酸钙纳米粒（约 <strong>150 nm</strong>）吸附 TNF-α siRNA 后 PLGA 包覆、PEI 外层。结肠炎小鼠<strong>直肠给药 12 µg</strong>，结肠 TNF-α 下调约 <strong>50%</strong>；结肠隐窝类器官中 TNF-α、KC、IP-10 mRNA 各降约 <strong>50%</strong>；炎症结肠摄取高于正常结肠，以树突细胞、巨噬细胞、T 细胞为主。来源：https://doi.org/10.3390/pharmaceutics12060539</li>
+<li><strong>超声增强直肠 siRNA</strong>：TNF-α siRNA 水溶液直肠给药后以 <strong>40 kHz</strong> 超声 2 次脉冲（0.5 s 脉冲），沉默效率提高 <strong>7–8 倍</strong>，近端与远端结肠 TNF-α 下降约 <strong>80%</strong>（对比无超声）。来源：同上</li>
+<li><strong>环糊精-siRNA 直肠给药</strong>：CD.TNF-α 于造模后<strong>第 2、4 天分两次</strong>直肠给药，TNF-α 与 IL-6 mRNA 显著下降，但体重/便血改善未达显著；近端结肠 TNF-α mRNA 下降更明显。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC6853152/</li>
+<li><strong>脂质体-siRNA 直肠给药</strong>：脂质体转染（lipofectamine）的未修饰抗 TNF-siRNA 经直肠给药可预防小鼠实验性结肠炎；但阳离子脂质体存在膜毒性顾虑。来源：https://doi.org/10.5772/intechopen.106829</li>
+<li><strong>mRNA（注意：为静脉给药，非直肠）</strong>：DSPC 提高至 <strong>30%</strong> 的 LNP（30-n-LNPs）经静脉 <strong>10 µg mRNA/鼠</strong>给药，在 DSS 结肠炎小鼠<strong>炎症结肠富集显著高于基准 LNP</strong>（<strong>7.89±2.1×10⁶ vs 1.8±0.6×10⁶</strong>，健康鼠 6.1±1.4×10⁵ vs 0.48±0.12×10⁵），肝脾脱靶降低；载 IL-10 mRNA 可减轻病理负担。来源：https://pmc.ncbi.nlm.nih.gov/articles/PMC11744673/</li>
+<li><strong>mRNA 经结肠递送的可行性</strong>：超声可介导结肠 mRNA 递送（mRNA 约 <strong>950 kDa</strong> vs siRNA 约 <strong>16 kDa</strong>），提示该物理增强策略可推广至更大分子。来源：https://doi.org/10.3390/pharmaceutics12060539</li>
+<li><strong>蛋白/生物大分子</strong>：直肠给药可保护酶不稳定药物（如胰岛素）并规避胃酸与小肠酶；纳米载体被明确认为有助于<strong>蛋白/核酸类热不稳定分子</strong>的直肠递送。来源：https://doi.org/10.3390/ijms22115500 ；https://pmc.ncbi.nlm.nih.gov/articles/PMC9609333/</li>
+<li><strong>其他口服核酸平台（可作对照）</strong>：ROS 响应 siRNA（约 600 nm，<strong>0.23 mg/kg/日</strong>）、NiMOS-siRNA（纳米粒 210 nm 入微球 3 µm，<strong>1.2 mg/kg</strong>，结肠 TNF-α mRNA↓60%、蛋白↓80%）、Gal-siRNA-IL-22（<strong>20 µg/kg siRNA + 50 µg/kg IL-22</strong>）。来源：https://doi.org/10.3390/pharmaceutics12060539</li>
+</ul>
+<hr />
+<h2 id="5-fmt">5. 菌群移植（FMT）经灌肠途径：方案与临床证据</h2>
+<ul>
+<li><strong>FMT 灌肠 vs 5-ASA 灌肠（非劣效 RCT，n=45）</strong>：左侧 UC（Mayo 4–10），FMT 组 n=23、5-ASA 组 n=22。<strong>方案：第 1 周灌肠 5 次，随后每周 1 次共 5 周（合计 10 次）</strong>；对照为 4 g 美沙拉嗪灌肠每日 ×2 周后隔日。主要终点第 12 周临床缓解（Mayo ≤2 且无单项 &gt;1）：<strong>FMT 12/21（57%）vs 5-ASA 8/22（36%）</strong>，10% 界值非劣效成立（95% CI −7.6%～48.9%）；不良事件 57% vs 59%；<strong>灌肠耐受定义为保留 ≥15 min</strong>；菌群多样性提升维持 3 个月。来源：https://doi.org/10.3390/jcm10132753</li>
+<li><strong>JAMA RCT（n=73，厌氧制备）</strong>：<strong>结肠镜注入 200 mL + 之后 7 天内 2 次 100 mL 灌肠</strong>（3 次合计粪便 <strong>100 g</strong>）。第 8 周无激素缓解 <strong>32%（12/38）vs 自体 FMT 9%（3/35）</strong>，差值 <strong>23%</strong>（95% CI 4%–42%），OR <strong>5.0</strong>，P=0.03；临床缓解 47% vs 17%；临床应答 55% vs 23%；<strong>95% 参与者认为该短疗程可接受</strong>。来源：https://jamanetwork.com/journals/jama/fullarticle/2720727 ；https://pubmed.ncbi.nlm.nih.gov/30644982/</li>
+<li><strong>Moayyedi 2015（n=70）</strong>：<strong>50 mL 灌肠、每周 1 次 ×6 周</strong>（供体粪 vs 50 mL 水灌肠）；第 7 周缓解 <strong>24%（9/38）vs 5%（2/37）</strong>，风险差 <strong>17%</strong>（95% CI 2%–33%）；9 例缓解者中 7 例来自单一供体；UC 病程 ≤1 年者缓解率更高（3/4 vs 6/34，P=0.04）。来源：https://pubmed.ncbi.nlm.nih.gov/25857665/</li>
+<li><strong>其他方案对照</strong>：Paramsothy 方案为结肠镜 1 次 + <strong>每周 5 天灌肠 ×8 周</strong>（27% vs 8%）；Rossen 采用<strong>鼻十二指肠管</strong> 2 次输注 <strong>500 mL</strong>（30.4% vs 20.0%，无统计学差异）；Smith 2022 为结肠镜 <strong>250 mL</strong> + <strong>60 mL 灌肠每周 ×6 周</strong>（对比胶囊 30 粒/周）。来源：https://pubmed.ncbi.nlm.nih.gov/30644982/ ；https://doi.org/10.1053/j.gastro.2015.03.045 ；https://doi.org/10.1038/s41598-022-09307-5</li>
+<li><strong>荟萃汇总</strong>：四项安慰剂对照 RCT 中 FMT 缓解率约 <strong>28%</strong>，安慰剂约 <strong>9%</strong>。来源：https://doi.org/10.1038/s41598-022-09307-5</li>
+<li><strong>安全性与驱动力</strong>：FMT 的生物安全顾虑（病原体传播等）限制其临床应用，是推动"菌群来源 EV 替代 FMT"的直接动因。来源：https://doi.org/10.1002/adma.202409138</li>
+<li><strong>剂量-途径关键变量</strong>：疗效取决于供体材料（单一/多供体、新鲜/冻存）、次数、途径（结肠镜/灌肠/鼻肠管）、既往治疗与病变范围——目前尚无统一指南。来源：https://doi.org/10.3390/jcm10132753</li>
+</ul>
+<hr />
+<h2 id="6">6. 动物实验灌肠给药方法学</h2>
+<ul>
+<li><strong>小鼠/大鼠标准灌肠法（DNBS 模型，JoVE）</strong>：1 mL 注射器接 <strong>19 G</strong> 针头，末端套聚乙烯导管（<strong>小鼠 PE-50 / 大鼠 PE-90</strong>）；轻麻醉（异氟烷 <strong>1.5%</strong>，保留眨眼与吞咽反射）；先以指尖轻压肛门<strong>排空远端结肠粪便</strong>；<strong>导管插入距肛门约 3–4 cm（小鼠）/ 8 cm（大鼠）</strong>，边插边注入少量液体润滑；缓慢注入 <strong>100 µL（小鼠）/ 250 µL（大鼠）</strong>；注毕<strong>头低位 90 秒</strong>，或 <strong>Trendelenburg 位（脚高头低 15–30°）15 min</strong> 以防反流；<strong>遇阻力立即停止</strong>以防肠壁穿孔。来源：https://doi.org/10.3791/51297</li>
+<li><strong>其他常用参数（多来源交叉）</strong>：3.5-F 导管 + <strong>6 mL/kg</strong> 体积 + 头低位 1 min：https://www.ncbi.nlm.nih.gov/books/NBK593939/ ；3.5F 导管 + <strong>50 µL</strong> + 头低位 1 min：https://doi.org/10.1007/s00384-021-04014-5 ；金属导管插入 <strong>4 cm</strong> + <strong>0.15 mL</strong> + 垂直 30 秒：https://doi.org/10.1254/jphs.fp0040214 ；导管插入 <strong>0.5–1 cm</strong> + <strong>100 µL</strong> + 头低位 30–60 秒：http://bdpsjournal.org/index.php/bjp/article/download/796/2918</li>
+<li><strong>体积经验值</strong>：灌肠适宜体积为<strong>小鼠约 0.2 mL、大鼠约 1 mL</strong>；文献中亦常见小鼠 0.1 mL、大鼠至 3 mL；建议给药后<strong>头低位保持约 1 min</strong> 以提高递送效率。<strong>注意：该来源为试剂供应商技术说明，非同行评议文献，仅供参数参考</strong>。来源：https://encapsula.com/intrarectal-administration/</li>
+<li><strong>方法学要点</strong>：结肠内粪便残留会阻碍导管插入与药物接触，需先排空；头低位/垂直位是几乎所有方案共有的防漏关键步骤；<strong>给药前是否禁食/去膳食纤维尚无统一做法</strong>（该点被明确指为文献缺口）。来源：https://doi.org/10.3791/51297 ；https://encapsula.com/intrarectal-administration/</li>
+<li><strong>直肠吸收的机制建模</strong>：已有基于 10 种直肠给药药物临床数据验证的直肠吸收 PBPK 模型，可用于灌肠制剂的吸收预测。来源：https://doi.org/10.1016/j.ijpharm.2023.123273</li>
+</ul>
+<hr />
+<h2 id="7">7. 临床转化挑战与监管视角</h2>
+<ul>
+<li><strong>结肠靶向的转化现状（成败案例）</strong>：单触发系统在真实人群中释放不一致，<strong>多触发并联</strong>是当前主流方向。Phloral® 已商业化（并用于 FMT 胶囊治疗 CDI、肥胖及 2 型糖尿病丁酸 BKR-017 / 谷氨酰胺 BKR-013 片）；而 <strong>COLAL-PRED 虽在 III 期显著降低类固醇相关不良事件，却未达主要疗效终点</strong>；SmPill/CyCol 的第二个 II 期因缓解率不足被终止。来源：https://doi.org/10.1097/mog.0000000000001064 ；https://doi.org/10.1016/j.addr.2021.114076</li>
+<li><strong>辅料安全与监管友好度</strong>：结肠靶向常用材料多为 FDA <strong>GRAS</strong>（多糖、Eudragit® 系列、HPMC），有利于转化；但<strong>疾病状态会改变生理触发条件</strong>——如抗生素相关 CDI 患者菌群失调 + 转运时间缩短，会使菌群/时间触发系统失效，选型须按适应症定制。来源：https://www.pharmaexcipients.com/wp-content/uploads/2022/12/Colonic-drug-delivery-Formulating-the-next-generation-of-colon-targeted-therapeutics.pdf</li>
+<li><strong>直肠途径的固有开发难点</strong>：吸收不稳定、直肠液体少导致溶出问题、吸收面积有限、药物代谢、隐私顾虑与依从性差，历史上使该途径被"忽视"。来源：https://doi.org/10.3390/pharmaceutics14102210</li>
+<li><strong>灌肠渗透压是可设计的处方变量（对 EV/纳米粒灌肠设计有直接指导意义）</strong>：分为 ①<strong>强低渗</strong>（促药物入组织与循环）、②<strong>高渗</strong>（促体液分泌、快速全身吸收）、③<strong>中度低渗</strong>（类粪便离子组成，<strong>局部生物利用度高而全身吸收低</strong>）三类。来源：https://www.pharmaexcipients.com/wp-content/uploads/2022/12/Colonic-drug-delivery-Formulating-the-next-generation-of-colon-targeted-therapeutics.pdf</li>
+<li><strong>FMT 的监管路径实例</strong>：捷克研究由<strong>卫生部授权</strong> FMT 用于左侧 UC，各中心伦理委员会批准，并注册 ClinicalTrials.gov <strong>NCT03104036</strong> —— 可作为"灌肠类活体生物制品"监管路径参考。来源：https://doi.org/10.3390/jcm10132753</li>
+<li><strong>患者依从性证据</strong>：JAMA 试验中 <strong>95%</strong> 受试者认为 1 周 3 次（含 2 次灌肠）的短疗程可接受；FMT 灌肠以"<strong>保留 ≥15 min</strong>"作为耐受判定标准。来源：https://jamanetwork.com/journals/jama/fullarticle/2720727 ；https://doi.org/10.3390/jcm10132753</li>
+<li><strong>患者接受度的现实约束</strong>：传统栓剂占直肠剂型 &gt;98%，但疼痛/异物感/拒用普遍；灌肠覆盖范围有限且需一定保留时间。来源：https://doi.org/10.3390/ijms22115500</li>
+<li><strong>未核实项</strong>：GMP 级 EV / 纳米粒灌肠制剂的稳定性数据、灌肠制剂的专用监管指南、EV 灌肠的人体药代动力学与剂量爬坡数据 —— 本次检索未获得可靠来源，标注为<strong>未核实</strong>。</li>
+</ul>
+<hr />
+<h2 id="8">8. 对后续研究设计的提示（可应用建议）</h2>
+<ol>
+<li><strong>"EV 灌肠"是明确空白区</strong>：现有 EV-结肠炎证据集中于口服/静脉。若开展 EV 灌肠课题，可复用口服研究的剂量量级（<strong>载体体积 0.2 mL、15 µg–1 mg 蛋白量级、每日 1 次 ×5–14 天</strong>）并改用小鼠灌肠法（<strong>PE-50 导管、3–4 cm 深度、头低位 90 s</strong>），同时以口服组作平行对照。</li>
+<li><strong>载体策略优先借鉴</strong>：温敏原位凝胶（poloxamer 407 / P188+HPMC）与黏膜黏附水凝胶可显著提升结肠滞留与黏膜深层穿透，是解决"灌肠液易反流、滞留短"的关键手段。</li>
+<li><strong>核酸药物路线</strong>：直肠 siRNA 已有 <strong>12 µg</strong> 级有效剂量，并存在<strong>超声物理增强 / 环糊精 / 钙磷纳米粒</strong>三条增强路径；而 <strong>mRNA 的结肠递送目前仍以静脉 LNP 为主，直肠 mRNA 尚属空白</strong>。</li>
+<li><strong>处方渗透压需主动设计</strong>：若目标为局部治疗（UC/结肠炎），宜选<strong>中度低渗</strong>灌肠剂以最大化局部暴露、最小化全身吸收。</li>
+</ol>
+<hr />
+<h2 id="_1">来源列表</h2>
+<p><strong>解剖生理与途径基础</strong>
+1. https://pmc.ncbi.nlm.nih.gov/articles/PMC9609333/
+2. https://doi.org/10.3390/pharmaceutics14102210
+3. https://pmc.ncbi.nlm.nih.gov/articles/PMC6805701/
+4. https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2019.01196/full
+5. https://doi.org/10.3390/ijms22115500
+6. https://pmc.ncbi.nlm.nih.gov/articles/PMC3215502/
+7. https://pmc.ncbi.nlm.nih.gov/articles/PMC9912363/
+8. https://pmc.ncbi.nlm.nih.gov/articles/PMC6853152/
+9. https://doi.org/10.1016/j.ijpharm.2023.123273</p>
+<p><strong>结肠靶向与临床转化</strong>
+10. https://doi.org/10.1016/j.addr.2021.114076
+11. https://doi.org/10.1097/mog.0000000000001064
+12. https://www.pharmaexcipients.com/wp-content/uploads/2022/12/Colonic-drug-delivery-Formulating-the-next-generation-of-colon-targeted-therapeutics.pdf
+13. https://doi.org/10.3390/ph14121211
+14. https://pubs.rsc.org/en/content/articlelanding/2026/ra/d5ra05194k
+15. https://doi.org/10.2174/0122103031328871241023075235</p>
+<p><strong>纳米载体经灌肠/直肠给药</strong>
+16. https://doi.org/10.1039/c9bm00759h
+17. https://link.springer.com/article/10.1007/s13346-026-02095-9
+18. https://doi.org/10.21203/rs.3.rs-7232328/v1
+19. https://www.mdpi.com/1424-8247/17/8/978
+20. https://pmc.ncbi.nlm.nih.gov/articles/PMC12840927/</p>
+<p><strong>外泌体 / EV</strong>
+21. https://pmc.ncbi.nlm.nih.gov/articles/PMC7346889/
+22. https://link.springer.com/article/10.1186/s12934-022-01812-6
+23. https://pubmed.ncbi.nlm.nih.gov/35578339/
+24. https://www.nature.com/articles/s41538-026-00897-2
+25. https://doi.org/10.1002/adma.202409138
+26. https://doi.org/10.1002/jev2.12462
+27. https://www.thno.org/v11p8570
+28. https://pubmed.ncbi.nlm.nih.gov/32999884/
+29. https://doi.org/10.1007/s12088-023-01131-3
+30. https://link.springer.com/article/10.1186/s12951-025-03897-8
+31. https://link.springer.com/article/10.1186/s12951-025-03506-8
+32. https://link.springer.com/article/10.1186/s13287-023-03263-1</p>
+<p><strong>mRNA / siRNA / 蛋白</strong>
+33. https://doi.org/10.3390/pharmaceutics12060539
+34. https://doi.org/10.5772/intechopen.106829
+35. https://pmc.ncbi.nlm.nih.gov/articles/PMC11744673/</p>
+<p><strong>FMT 灌肠</strong>
+36. https://doi.org/10.3390/jcm10132753
+37. https://jamanetwork.com/journals/jama/fullarticle/2720727
+38. https://pubmed.ncbi.nlm.nih.gov/30644982/
+39. https://pubmed.ncbi.nlm.nih.gov/25857665/
+40. https://doi.org/10.1053/j.gastro.2015.03.045
+41. https://doi.org/10.1038/s41598-022-09307-5</p>
+<p><strong>动物灌肠方法学</strong>
+42. https://doi.org/10.3791/51297
+43. https://www.ncbi.nlm.nih.gov/books/NBK593939/
+44. https://doi.org/10.1007/s00384-021-04014-5
+45. https://doi.org/10.1254/jphs.fp0040214
+46. http://bdpsjournal.org/index.php/bjp/article/download/796/2918
+47. https://encapsula.com/intrarectal-administration/</p>
+</article>
+<div class="footer">由 scripts/build_site.py 自动生成 ｜ 更新时间：2026-11-15 21:02</div>
+</div>
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<script>
+(function(){const b=document.getElementById('backTop');const f=()=>b.classList.toggle('visible',window.scrollY>400);window.addEventListener('scroll',f);f();b.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));})();
+</script>
+</body>
+</html>
