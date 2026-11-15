@@ -153,6 +153,7 @@ site/
 - [x] 确定信息来源：中英文都要
 - [x] 搭建基础静态站生成脚本
 - [x] 生成第一期 AI 周报（2026-09-07 试运行，已补中文来源）
+- [x] 2026-11-15 恢复人工精编周报（09-07 后空窗；注意：**auto 工作流只在远端跑，本地要定期 `git pull`**，否则本地以为停摆、push 还会冲突）
 - [x] 创建 GitHub 仓库 `weekly-ai-sync`（https://github.com/wakuwaku-prog/weekly-ai-sync），已改为公开
 - [x] 部署到 GitHub Pages：https://wakuwaku-prog.github.io/weekly-ai-sync/
 - [ ] 确定“可应用到自己工作中”的判断标准（用户工作背景：生物医药科研为主）
